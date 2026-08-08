@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/MoneyKeeper.Api/MoneyKeeper.Api.csproj" />
+    <Project Path="src/Backend/MoneyKeeper.Application/MoneyKeeper.Application.csproj" />
+    <Project Path="src/Backend/MoneyKeeper.Domain/MoneyKeeper.Domain.csproj" />
+    <Project Path="src/Backend/MoneyKeeper.Infrastructure/MoneyKeeper.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MoneyKeeper.Tests/MoneyKeeper.Tests.csproj" />
+  </Folder>
+</Solution>

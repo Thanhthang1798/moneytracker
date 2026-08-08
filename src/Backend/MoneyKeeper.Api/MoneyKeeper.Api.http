@@ -1,0 +1,29 @@
+@MoneyKeeper.Api_HostAddress = http://localhost:5190
+
+POST {{MoneyKeeper.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "demo@moneykeeper.local",
+  "password": "Passw0rd!",
+  "fullName": "Demo User",
+  "phoneNumber": null
+}
+
+###
+
+POST {{MoneyKeeper.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@moneykeeper.local",
+  "password": "Passw0rd!"
+}
+
+###
+
+GET {{MoneyKeeper.Api_HostAddress}}/api/users/profile
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+###

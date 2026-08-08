@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: moneykeeper-postgres
+    environment:
+      POSTGRES_DB: moneykeeper
+      POSTGRES_USER: moneykeeper
+      POSTGRES_PASSWORD: moneykeeper
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moneykeeper -d moneykeeper"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moneykeeper-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=moneykeeper;Username=moneykeeper;Password=moneykeeper
+      Jwt__Secret: CHANGE_ME_TO_A_64_CHARACTER_PRODUCTION_SECRET_FOR_MONEYKEEPER
+    ports:
+      - "5000:8080"
+
+volumes:
+  postgres-data:
